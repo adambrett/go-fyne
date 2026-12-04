@@ -13,6 +13,15 @@ go get github.com/adambrett/go-fyne
 
 ## What's Available
 
+### Editor: Plain Text, with Optional Highlighting
+
+[`pkg/editor`](./pkg/editor) is a word-wrapped editor with decoration ranges
+that do not alter the source, selection, or undo history. Pair it with
+[`pkg/highlight`](./pkg/highlight) for local writing analysis and
+[`pkg/textsearch`](./pkg/textsearch) for find/replace, or supply your own.
+
+Read the [Editor README](./pkg/editor) for usage examples.
+
 ### Browse: Path-Based File Picking
 
 Browse gives Fyne applications a path-based file picker interface.
@@ -72,6 +81,7 @@ Run them with:
 make run-browse-fyne
 make run-browse-native
 make run-launcher
+make run-editor
 ```
 
 ## Development
@@ -123,5 +133,9 @@ If you notice style or API consistency oversights, please send a patch via pull
 request.
 
 ### Tests
+
+Write tests in external packages named `<package>_test`. Exercise the
+package's public API, and do not export implementation details solely for
+tests. Both `make test` and `make coverage` check this convention.
 
 The library is developed using test driven development. All pull requests should be accompanied by passing unit tests with at least 80% coverage. [testify](https://github.com/stretchr/testify) is used for assertions and [mockery](https://github.com/vektra/mockery) is used for mocks.

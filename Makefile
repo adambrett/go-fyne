@@ -67,11 +67,16 @@ lint: $(GOLANGCI_LINT) ## Run the linter
 
 # Testing
 .PHONY: test
-test: ## Run tests
+test: test-packages ## Run tests
 	$(GO) test -race ./...
 
+.PHONY: test-packages
+test-packages: ## Require external _test packages for all tests
+	$(GO) list -f '{{range .TestGoFiles}}{{printf "%s/%s\n" $$.ImportPath .}}{{end}}' ./... | \
+		awk 'NF { print "test must use an external _test package: " $$0; failed = 1 } END { exit failed }'
+
 .PHONY: coverage
-coverage: ## Run coverage and require total coverage to meet COVER_MIN
+coverage: test-packages ## Run coverage and require total coverage to meet COVER_MIN
 	$(GO) test -race -coverprofile=${COVERPROFILE} ${COVER_PACKAGES}
 	$(GO) tool cover -func=${COVERPROFILE} | awk -v min="${COVER_MIN}" '{ print } /^total:/ { pct = $$3; sub(/%/, "", pct); if (pct < min) { printf "coverage %.1f%% is below %.1f%%\n", pct, min; exit 1 } }'
 

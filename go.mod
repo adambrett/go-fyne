@@ -4,6 +4,8 @@ go 1.25
 
 require (
 	fyne.io/fyne/v2 v2.7.2
+	github.com/clipperhouse/uax29/v2 v2.7.0
+	github.com/jdkato/prose/v3 v3.3.2
 	github.com/ncruces/zenity v0.10.14
 	github.com/stretchr/testify v1.11.1
 )
