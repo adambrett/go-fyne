@@ -9,9 +9,11 @@ import (
 	"github.com/clipperhouse/uax29/v2/words"
 )
 
-var _ desktop.Keyable = (*surface)(nil)
-var _ fyne.Shortcutable = (*surface)(nil)
-var _ fyne.Tabbable = (*surface)(nil)
+var (
+	_ desktop.Keyable   = (*surface)(nil)
+	_ fyne.Shortcutable = (*surface)(nil)
+	_ fyne.Tabbable     = (*surface)(nil)
+)
 
 // Leave Shift+Tab available for backward focus traversal.
 func (s *surface) AcceptsTab() bool { return !s.shift }

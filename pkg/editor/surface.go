@@ -46,7 +46,7 @@ func (s *surface) paint() {
 	objects := make([]fyne.CanvasObject, 0, (end-start)*4+1)
 	selection := e.Selection()
 	caretRow := e.layout.rowAt(e.Caret())
-	base := color.NRGBAModel.Convert(theme.ForegroundColor()).(color.NRGBA)
+	base := color.NRGBAModel.Convert(theme.Color(theme.ColorNameForeground)).(color.NRGBA)
 	for i := start; i < end; i++ {
 		r := e.layout.rows[i]
 		y := inset + float32(i)*e.height
@@ -58,16 +58,16 @@ func (s *surface) paint() {
 				right += e.fontSize / 3
 			}
 			if right > x {
-				fill := theme.SelectionColor()
+				fill := theme.Color(theme.ColorNameSelection)
 				if !s.focused {
-					fill = theme.HoverColor()
+					fill = theme.Color(theme.ColorNameHover)
 				}
 				objects = append(objects, block(x+inset, y, right-x, e.height, fill))
 			}
 		}
 		objects = e.drawRow(objects, r, y, base)
 		if s.focused && i == caretRow {
-			objects = append(objects, block(inset+r.column(e.Caret()), y+1, 1.5, e.height-2, theme.PrimaryColor()))
+			objects = append(objects, block(inset+r.column(e.Caret()), y+1, 1.5, e.height-2, theme.Color(theme.ColorNamePrimary)))
 		}
 	}
 	s.drawing.Objects = objects

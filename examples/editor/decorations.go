@@ -12,7 +12,7 @@ import (
 
 func palette(spans []highlight.Span) []editor.Decoration {
 	ink := map[highlight.Kind]color.Color{
-		highlight.Structure:   theme.DisabledColor(),
+		highlight.Structure:   theme.Color(theme.ColorNameDisabled),
 		highlight.Noun:        color.NRGBA{R: 164, G: 59, B: 70, A: 255},
 		highlight.Verb:        color.NRGBA{R: 53, G: 91, B: 171, A: 255},
 		highlight.Adjective:   color.NRGBA{R: 148, G: 90, B: 44, A: 255},

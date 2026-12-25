@@ -130,7 +130,7 @@ func TestNavigationInputAndClipboard(t *testing.T) {
 	key(fyne.KeyRight)
 	keys.KeyUp(&fyne.KeyEvent{Name: desktop.KeyShiftLeft})
 	require.Equal(t, editor.Range{Start: 0, End: 1}, e.Selection())
-	cb := w.Clipboard()
+	cb := fyne.CurrentApp().Clipboard()
 	shortcuts.TypedShortcut(&fyne.ShortcutCopy{Clipboard: cb})
 	require.Equal(t, "c", cb.Content())
 	shortcuts.TypedShortcut(&fyne.ShortcutCut{Clipboard: cb})

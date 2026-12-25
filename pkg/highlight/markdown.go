@@ -8,8 +8,8 @@ import (
 
 var (
 	inlineCode  = regexp.MustCompile("\x60[^\x60\\n]+\x60")
-	linkTail    = regexp.MustCompile("\\]\\([^\\n)]*\\)")
-	punctuation = regexp.MustCompile("(?m)^[\\t ]*(?:#{1,6}|>|[-+*]|[0-9]+[.)])[\\t ]+|[*_~]+|!?\\[")
+	linkTail    = regexp.MustCompile(`\]\([^\n)]*\)`)
+	punctuation = regexp.MustCompile(`(?m)^[\t ]*(?:#{1,6}|>|[-+*]|[0-9]+[.)])[\t ]+|[*_~]+|!?\[`)
 )
 
 // Markup separates visible source decorations from regions to skip in prose analysis.
