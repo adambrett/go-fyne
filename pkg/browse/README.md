@@ -203,3 +203,7 @@ Run the native picker example with:
 ```sh
 make run-browse-native
 ```
+
+## Shared picker settings
+
+[Configure file types and prevent overlapping dialogs](configured.md).
